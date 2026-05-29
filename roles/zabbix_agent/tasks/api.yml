@@ -37,6 +37,7 @@
   community.zabbix.zabbix_group:
     host_groups: "{{ zabbix_host_groups }}"
     state: present
+  throttle: 1
   when:
     - zabbix_api_create_hostgroup | bool
   register: zabbix_api_hostgroup_created
@@ -76,6 +77,7 @@
     visible_name: "{{ zabbix_agent_visible_hostname | default(zabbix_agent_hostname) }}"
   register: zabbix_api_host_created
   until: zabbix_api_host_created is succeeded
+  throttle: 1
   retries: 10
   delegate_to: "{{ zabbix_api_server_host }}"
   become: false
@@ -90,6 +92,7 @@
     macro_value: "{{ item.macro_value }}"
     macro_type: "{{ item.macro_type|default('text') }}"
   with_items: "{{ zabbix_agent_macros | default([]) }}"
+  throttle: 1
   when:
     - item.macro_key is defined
   register: zabbix_api_hostmarcro_created
